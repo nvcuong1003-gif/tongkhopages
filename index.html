@@ -6,7 +6,7 @@
   <title>[TONGKHOPAGE.COM] - CALL/ZALO: 0937.798.123 | TELE: @VCN88</title>
   <meta name="description" content="Xem danh mục Fanpage và báo giá quảng cáo của TONGKHOPAGE.COM.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tongkhopages.cuongmkt.workers.dev/">
+  <meta property="og:url" content="https://tongkhopage.com/">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:title" content="[TONGKHOPAGE.COM] - CALL/ZALO: 0937.798.123 | TELE: @VCN88">
   <meta property="og:description" content="Xem danh mục Fanpage và báo giá quảng cáo của TONGKHOPAGE.COM.">
@@ -67,11 +67,10 @@
       const viewportHeight = panel.clientHeight;
       if (!viewportWidth || !viewportHeight) return;
 
-      const naturalWidth = Math.max(viewportWidth, sheets[activeIndex].width);
-      const minimumScale = viewportWidth < 680 ? 0.55 : 0;
-      const fitScale = viewportWidth / naturalWidth;
-      const scale = Math.max(minimumScale, fitScale);
-      canvas.style.width = (scale > fitScale ? Math.ceil(naturalWidth * scale) : viewportWidth) + "px";
+      const isNarrow = viewportWidth < 680;
+      const naturalWidth = isNarrow ? viewportWidth : Math.max(viewportWidth, sheets[activeIndex].width);
+      const scale = viewportWidth / naturalWidth;
+      canvas.style.width = viewportWidth + "px";
       frame.style.width = naturalWidth + "px";
       frame.style.height = Math.ceil(viewportHeight / scale) + "px";
       frame.style.transform = "scale(" + scale + ")";
