@@ -44,7 +44,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
     <text x="1032" y="127" fill="#123658" font-size="18">TRẠNG THÁI</text>
     ${rows || '<text x="132" y="185" fill="#163857" font-size="22">Hiện chưa có Fanpage.</text>'}
     <path d="M48 100v441h1104V100M111 100v441m558-441v441m296-441v441" fill="none" stroke="#d1deeb" stroke-width="2"/>
-    <text x="48" y="592" fill="#294966" font-size="20">Xem danh mục Fanpage và báo giá quảng cáo</text>
+    <text x="48" y="592" fill="#294966" font-size="20">Giao Dịch An Toàn - Uy Tín</text>
     <text x="1152" y="592" text-anchor="end" fill="#234d78" font-size="20">CALL/ZALO: 0937.798.123</text>
   </g>
 </svg>`;
