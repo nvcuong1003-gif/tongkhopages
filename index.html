@@ -29,6 +29,8 @@
       main { min-width: 0 }
       .viewer, .canvas { overflow: visible }
       iframe { position: relative; display: block }
+      .webkit .viewer, .webkit .canvas { overflow: hidden }
+      .webkit iframe { position: absolute }
     }
     [hidden] { display: none !important }
   </style>
@@ -58,6 +60,8 @@
     const panel = document.getElementById("sheet-viewer");
     const frame = document.getElementById("sheet-frame");
     const canvas = document.getElementById("sheet-canvas");
+    const isIOSWebKit = CSS.supports("-webkit-touch-callout", "none");
+    document.documentElement.classList.toggle("webkit", isIOSWebKit);
     let activeIndex = 0;
 
     const message = document.getElementById("sheet-message");
@@ -82,7 +86,7 @@
       const naturalWidth = Math.max(viewportWidth, sheets[activeIndex].width);
       const scale = viewportWidth / naturalWidth;
       canvas.style.width = viewportWidth + "px";
-      if (isNarrow) {
+      if (isNarrow && !isIOSWebKit) {
         // Google Sheets scales its embedded viewport independently on high-density mobile displays.
         const density = Math.max(2, window.devicePixelRatio);
         frame.style.width = Math.ceil(naturalWidth * density) + "px";
