@@ -1,9 +1,15 @@
-
 <!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Let iPhone Safari scale the page itself, leaving the native iframe untransformed.
+    if (CSS.supports("-webkit-touch-callout", "none") && Math.min(screen.width, screen.height) < 680) {
+      document.querySelector('meta[name="viewport"]').content = "width=940";
+      document.documentElement.classList.add("iphone");
+    }
+  </script>
   <title>[TONGKHOPAGE.COM] - CALL/ZALO: 0937.798.123 | TELE: @VCN88</title>
   <meta name="description" content="Giao Dịch An Toàn - Uy Tín">
   <meta property="og:type" content="website">
@@ -29,9 +35,11 @@
       main { min-width: 0 }
       .viewer, .canvas { overflow: visible }
       iframe { position: relative; display: block }
-      .webkit .viewer, .webkit .canvas { overflow: hidden }
-      .webkit iframe { position: absolute }
     }
+    .iphone .toolbar { padding: 14px 24px }
+    .iphone .tabs { gap: 14px }
+    .iphone button { font-size: 30px; padding: 12px 22px }
+    .iphone iframe { position: absolute }
     [hidden] { display: none !important }
   </style>
   <!-- FACEBOOK_PREVIEW -->
@@ -60,8 +68,6 @@
     const panel = document.getElementById("sheet-viewer");
     const frame = document.getElementById("sheet-frame");
     const canvas = document.getElementById("sheet-canvas");
-    const isIOSWebKit = CSS.supports("-webkit-touch-callout", "none");
-    document.documentElement.classList.toggle("webkit", isIOSWebKit);
     let activeIndex = 0;
 
     const message = document.getElementById("sheet-message");
@@ -82,11 +88,13 @@
       const viewportHeight = panel.clientHeight;
       if (!viewportWidth || !viewportHeight) return;
 
+      if (document.documentElement.classList.contains("iphone")) return;
+
       const isNarrow = viewportWidth < 680;
       const naturalWidth = Math.max(viewportWidth, sheets[activeIndex].width);
       const scale = viewportWidth / naturalWidth;
       canvas.style.width = viewportWidth + "px";
-      if (isNarrow && !isIOSWebKit) {
+      if (isNarrow) {
         // Google Sheets scales its embedded viewport independently on high-density mobile displays.
         const density = Math.max(2, window.devicePixelRatio);
         frame.style.width = Math.ceil(naturalWidth * density) + "px";
