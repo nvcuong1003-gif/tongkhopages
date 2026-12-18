@@ -3,13 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    // Size the page before the native Google Sheets iframe loads on phones.
-    if (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 680) {
-      document.querySelector('meta[name="viewport"]').content = "width=940";
-      document.documentElement.classList.add("phone");
-    }
-  </script>
   <title>[MUA &amp; BÁN PAGE] - CALL/ZALO: 0937.798.123 | TELE: @VCN88</title>
   <meta name="description" content="Giao Dịch An Toàn - Uy Tín">
   <link rel="canonical" href="https://tongkhopage.com/">
@@ -46,22 +39,175 @@
       background: #f5f8fb;
     }
 
-    .phone footer {
-      padding: 14px 24px;
-      padding-bottom: max(14px, env(safe-area-inset-bottom));
-      font-size: 30px;
-    }
-
     a { color: #153c5d }
+    #mobile-sheet, #mobile-sheet * { box-sizing: border-box }
+    #mobile-sheet { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0 }
+    [hidden] { display: none !important }
+    #mobile-sheet a { color: #1155cc }
+    #sync-status { font-size: 13px }
+    #mobile-sheet footer a { display: inline-block; margin-bottom: 4px }
+    #mobile-sheet .viewer { overflow: auto; min-width: 0; scrollbar-color: #aebcb2 #f3f6f4 }
+    #mobile-sheet .viewer:focus-visible { outline: 2px solid #1d6941; outline-offset: -2px }
+    #mobile-sheet .sheet { min-width: 950px }
+    #mobile-sheet table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 11px }
+    #mobile-sheet th, #mobile-sheet td { padding: 3px 5px; border-right: 1px solid #000; border-bottom: 1px solid #000 }
+    #mobile-sheet thead { position: sticky; top: 0; z-index: 1; background: #fff }
+    #mobile-sheet thead th { text-align: left; background: #b6d7a8; color: #000; box-shadow: 0 1px #000 }
+    #mobile-sheet .column-letters td { padding: 2px 0; text-align: center; font-size: 10px; color: #3c4b51; background: #edf3f8 }
+    #mobile-sheet .sheet-banner td { padding: 0; vertical-align: top; white-space: normal; border-color: #000 }
+    #mobile-sheet .sheet-banner h1, #mobile-sheet .sheet-banner p { padding: 5px 8px; margin: 0 }
+    #mobile-sheet .sheet-banner h1 { font-size: 19px; text-align: center; border-bottom: 1px solid #000 }
+    #mobile-sheet .sheet-banner h1 strong { color: #1155cc; text-decoration: underline }
+    #mobile-sheet .sheet-banner .headline { font-size: 16px; line-height: 1.25; font-weight: 750; text-align: center; border-bottom: 1px solid #000 }
+    #mobile-sheet .sheet-banner .benefits { font-size: 13px; font-weight: 650; line-height: 1.35 }
+    #mobile-sheet .sheet-banner .notice, #mobile-sheet .sheet-banner .benefits { white-space: pre-line }
+    #mobile-sheet .sheet-banner .notice { padding: 8px; vertical-align: middle; background: #ead1dc; font-size: 12px; line-height: 1.38 }
+    #mobile-sheet tbody { background: #fff; color: #000 }
+    #mobile-sheet td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    #mobile-sheet td:nth-child(1), #mobile-sheet td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums }
+    #mobile-sheet td:nth-child(2) { font-weight: 650 }
+    #mobile-sheet .sheet { min-width: 950px }
+    #mobile-sheet table { font-size: 11px }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://docs.google.com/spreadsheets/d/1wRHQgsVLwg3A8NCtQf1QudtR2OGxE6fC/"
+  <iframe id="original-sheet" hidden
+    data-src="https://docs.google.com/spreadsheets/d/1wRHQgsVLwg3A8NCtQf1QudtR2OGxE6fC/"
     title="Google Sheets của TONGKHOPAGE.COM"
   ></iframe>
-  <footer>
+  <footer id="original-footer">
     <a href="https://docs.google.com/spreadsheets/d/1wRHQgsVLwg3A8NCtQf1QudtR2OGxE6fC/" target="_blank" rel="noopener">Mở Google Sheet trong tab mới</a>
   </footer>
+<template id="mobile-template">
+<main id="mobile-sheet">
+  <section class="viewer" tabindex="0" aria-label="Bảng Fanpage, có thể cuộn ngang và dọc">
+    <div class="sheet">
+      <table aria-label="Danh mục Fanpage">
+        <colgroup><col style="width:2.6%"><col style="width:13.5%"><col style="width:18%"><col style="width:6%"><col style="width:8%"><col style="width:7%"><col style="width:6%"><col style="width:5%"><col style="width:8%"><col style="width:6%"><col style="width:19.9%"></colgroup>
+        <thead>
+          <tr class="column-letters" aria-hidden="true"><td aria-hidden="true">A</td><td aria-hidden="true">B</td><td aria-hidden="true">C</td><td aria-hidden="true">D</td><td aria-hidden="true">E</td><td aria-hidden="true">F</td><td aria-hidden="true">G</td><td aria-hidden="true">H</td><td aria-hidden="true">I</td><td aria-hidden="true">J</td><td aria-hidden="true">K</td></tr>
+          <tr class="sheet-banner">
+            <td colspan="9">
+              <h1><strong>TONGKHOPAGE.COM</strong> - CALL/ZALO: 0937.798.123 | TELE: @VCN88</h1>
+              <p class="headline">KHO HƠN 500+ PAGE VIỆT (GẦN 30M FOLLOW), PHỤC VỤ LÀM &quot;AFFILIATE - BÁN HÀNG - XÂY THƯƠNG HIỆU&quot; UY TÍN, CHẤT LƯỢNG!</p>
+              <p class="benefits">• Khách mua bên mình được hỗ trợ trọn đời + Hướng dẫn bảo mật nick F/B &amp; Fanpage miễn phí!<br>
+• Hỗ trợ set up, tối ưu, xoá bài và đổi tên miễn phí (đổi tên không duyệt đổi page mới hoặc hoàn tiền 100%)<br>
+• Cam kết 100% like/follow chất lượng, xanh sạch, giao dịch an toàn, uy tín - bàn giao quyền admin nhanh gọn 5 phút!</p>
+            </td>
+            <td colspan="2" class="notice">*Lưu ý:<br>
+-  Nghiêm cấm mua và sử dụng Page cho các hoạt động trái pháp luật: chính trị vi phạm, lừa đảo/mạo danh, cờ bạc/cá cược, tài chính bất hợp pháp, khiêu dâm, kích động/thù địch, spam/mã độc, tin giả/hàng giả... Và các hoạt động trái pháp luật khác.<br>
+- Tổng Kho Page có quyền từ chối xử lý nếu phát hiện dấu hiệu vi phạm. Khách hàng chịu hoàn toàn trách nhiệm pháp luật về nội dung và hoạt động sau khi nhận page.</td>
+          </tr>
+          <tr class="column-headings"><th scope="col">#</th><th scope="col">TÊN PAGE</th><th scope="col">LINK PAGE</th><th scope="col">FOLLOW</th><th scope="col">TỶ LỆ NAM/NỮ</th><th scope="col">INSIGHTS</th><th scope="col">TÌNH TRẠNG</th><th scope="col">NĂM TẠO</th><th scope="col">TOP TỈNH/TP</th><th scope="col">ĐỔI TÊN</th><th scope="col">NOTE</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <footer>
+    <a href="https://docs.google.com/spreadsheets/d/1wRHQgsVLwg3A8NCtQf1QudtR2OGxE6fC/edit?gid=1070253891" target="_blank" rel="noopener">Mở Google Sheet gốc</a>
+    <span id="sync-status" role="status">Đang đọc dữ liệu đã công bố từ Google Sheets…</span>
+  </footer>
+</main>
+</template>
+<script>
+  const original = document.getElementById("original-sheet");
+  const isPhone = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 680;
+  if (isPhone) {
+    original.remove();
+    document.getElementById("original-footer").remove();
+    document.body.append(document.getElementById("mobile-template").content.cloneNode(true));
+    startMobileSheet();
+  } else {
+    original.src = original.dataset.src;
+    original.hidden = false;
+  }
+
+  function startMobileSheet() {
+
+    const feed = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTnG1GHsSpbD-0Zl48oUGA8I4UhmEBXzZXRQiSQqvJPPRWgPq3yLOZaxYbu588j_Y837zqc0Ig07TI4/pub?gid=1070253891&single=true&output=csv";
+    const status = document.querySelector("#sync-status");
+
+    function parseCsv(csv) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+      for (let index = 0; index < csv.length; index++) {
+        const char = csv[index];
+        if (char === '"') {
+          if (quoted && csv[index + 1] === '"') {
+            field += '"';
+            index++;
+          } else {
+            quoted = !quoted;
+          }
+        } else if (!quoted && (char === "," || char === "\n")) {
+          row.push(field.replace(/\r$/, ""));
+          field = "";
+          if (char === "\n") {
+            rows.push(row);
+            row = [];
+          }
+        } else {
+          field += char;
+        }
+      }
+      if (row.length || field) rows.push([...row, field.replace(/\r$/, "")]);
+      return rows;
+    }
+
+    async function loadFanpages() {
+      const response = await fetch(feed, { cache: "no-store" });
+      if (!response.ok) throw new Error("Không tải được Google Sheets");
+      const rows = parseCsv(await response.text());
+      const headings = [...document.querySelectorAll(".column-headings th")];
+      const headerAt = rows.findIndex(row => row[0] === "#" && row[1]?.toUpperCase() === "TÊN PAGE");
+      if (headerAt < 3 || rows[headerAt].length !== headings.length) throw new Error("Bảng sai cấu trúc");
+      const data = rows.slice(headerAt + 1).filter(row => /^\d+$/.test(row[0]));
+      if (!data.length) throw new Error("Google Sheets chưa trả về danh sách");
+      const tableBody = document.createDocumentFragment();
+      for (const values of data) {
+        const row = document.createElement("tr");
+        const pageLink = values[2] || "";
+        const facebookLink = /^(?:https:\/\/)?(?:(?:www\.)?facebook\.com|fb\.com)\/[^\s]+$/i.test(pageLink)
+          ? pageLink.startsWith("https://") ? pageLink : "https://" + pageLink
+          : "";
+        headings.forEach((_, index) => {
+          const cell = row.insertCell();
+          const value = values[index] || "";
+          if ((index === 1 || index === 2) && facebookLink && value) {
+            const link = document.createElement("a");
+            link.href = facebookLink;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = value;
+            cell.append(link);
+          } else {
+            cell.textContent = value;
+          }
+        });
+        tableBody.append(row);
+      }
+      const contact = document.querySelector(".sheet-banner h1");
+      const brand = contact.querySelector("strong");
+      const contactText = rows[headerAt - 3][0] || "";
+      if (contactText.startsWith("TONGKHOPAGE.COM")) {
+        contact.replaceChildren(brand, document.createTextNode(contactText.slice(brand.textContent.length)));
+      } else if (contactText) {
+        contact.textContent = contactText;
+      }
+      document.querySelector(".sheet-banner .headline").textContent = rows[headerAt - 2][0] || "";
+      document.querySelector(".sheet-banner .benefits").textContent = rows[headerAt - 1][0] || "";
+      document.querySelector(".sheet-banner .notice").textContent = rows[headerAt - 3][9] || "";
+      headings.forEach((heading, index) => { heading.textContent = rows[headerAt][index]; });
+      document.querySelector("tbody").replaceChildren(tableBody);
+      status.textContent = `Bản công bố Google Sheets · ${data.length} dòng`;
+    }
+
+    loadFanpages().catch(() => {
+      status.textContent = "Chưa tải được danh sách. Bạn có thể mở Google Sheet gốc hoặc tải lại trang.";
+    });
+  }
+</script>
 </body>
 </html>
