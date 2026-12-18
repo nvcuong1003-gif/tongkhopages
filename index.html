@@ -62,7 +62,7 @@
     #mobile-sheet .sheet-banner h1, #mobile-sheet .sheet-banner p { padding: 3px 5px; margin: 0; text-align: left }
     #mobile-sheet .sheet-banner h1 { font-size: 15px; border-bottom: 1px solid #000 }
     #mobile-sheet .sheet-banner h1 strong { color: #1155cc; text-decoration: underline }
-    #mobile-sheet .sheet-banner .headline { font-size: 13px; line-height: 1.18; font-weight: 750; border-bottom: 1px solid #000 }
+    #mobile-sheet .sheet-banner .headline { font-size: 13px; line-height: 1.18; font-weight: 750; white-space: pre-line; border-bottom: 1px solid #000 }
     #mobile-sheet .sheet-banner .affiliate { color: #0052cc }
     #mobile-sheet .sheet-banner .benefits { font-size: 9px; font-weight: 650; line-height: 1.25 }
     #mobile-sheet .sheet-banner .notice, #mobile-sheet .sheet-banner .benefits { white-space: pre-line }
@@ -207,7 +207,7 @@
       const headings = [...document.querySelectorAll(".column-headings th")];
       const headerAt = rows.findIndex(row => row[0] === "#" && row[1]?.toUpperCase() === "TÊN PAGE");
       if (headerAt < 3 || rows[headerAt].length !== headings.length) throw new Error("Bảng sai cấu trúc");
-      const data = rows.slice(headerAt + 1).filter(row => /^\d+$/.test(row[0]));
+      const data = rows.slice(headerAt + 1).filter(row => row[1]?.trim());
       const genderColumn = rows[headerAt].findIndex(heading => heading.trim().toUpperCase() === "TỶ LỆ NAM/NỮ");
       const insightsColumn = rows[headerAt].findIndex(heading => heading.trim().toUpperCase() === "INSIGHTS");
       const notesColumn = rows[headerAt].findIndex(heading => heading.trim().toUpperCase() === "NOTE");
