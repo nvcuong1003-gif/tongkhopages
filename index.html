@@ -59,6 +59,7 @@
     #mobile-sheet .sheet-banner h1 { font-size: 19px; text-align: center; border-bottom: 1px solid #000 }
     #mobile-sheet .sheet-banner h1 strong { color: #1155cc; text-decoration: underline }
     #mobile-sheet .sheet-banner .headline { font-size: 16px; line-height: 1.25; font-weight: 750; text-align: center; border-bottom: 1px solid #000 }
+    #mobile-sheet .sheet-banner .affiliate { color: #0052cc }
     #mobile-sheet .sheet-banner .benefits { font-size: 13px; font-weight: 650; line-height: 1.35 }
     #mobile-sheet .sheet-banner .notice, #mobile-sheet .sheet-banner .benefits { white-space: pre-line }
     #mobile-sheet .sheet-banner .notice { padding: 8px; vertical-align: middle; background: #ead1dc; font-size: 12px; line-height: 1.38 }
@@ -66,6 +67,7 @@
     #mobile-sheet td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
     #mobile-sheet td:nth-child(1), #mobile-sheet td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums }
     #mobile-sheet td:nth-child(2) { font-weight: 650 }
+    #mobile-sheet .high-ratio { color: #d00000 }
     #mobile-sheet .sheet { min-width: 950px }
     #mobile-sheet table { font-size: 11px }
   </style>
@@ -89,7 +91,7 @@
           <tr class="sheet-banner">
             <td colspan="9">
               <h1><strong>TONGKHOPAGE.COM</strong> - CALL/ZALO: 0937.798.123 | TELE: @VCN88</h1>
-              <p class="headline">KHO HƠN 500+ PAGE VIỆT (GẦN 30M FOLLOW), PHỤC VỤ LÀM &quot;AFFILIATE - BÁN HÀNG - XÂY THƯƠNG HIỆU&quot; UY TÍN, CHẤT LƯỢNG!</p>
+              <p class="headline">KHO HƠN 500+ PAGE VIỆT (GẦN 30M FOLLOW), PHỤC VỤ LÀM &quot;<span class="affiliate">AFFILIATE - BÁN HÀNG - XÂY THƯƠNG HIỆU</span>&quot; UY TÍN, CHẤT LƯỢNG!</p>
               <p class="benefits">• Khách mua bên mình được hỗ trợ trọn đời + Hướng dẫn bảo mật nick F/B &amp; Fanpage miễn phí!<br>
 • Hỗ trợ set up, tối ưu, xoá bài và đổi tên miễn phí (đổi tên không duyệt đổi page mới hoặc hoàn tiền 100%)<br>
 • Cam kết 100% like/follow chất lượng, xanh sạch, giao dịch an toàn, uy tín - bàn giao quyền admin nhanh gọn 5 phút!</p>
@@ -156,6 +158,21 @@
       return rows;
     }
 
+    function renderGenderRatio(cell, value) {
+      let start = 0;
+      for (const match of value.matchAll(/(?:Nữ|Nam)\s*(\d{1,3}(?:[.,]\d+)?)\s*%/giu)) {
+        const percentage = Number(match[1].replace(",", "."));
+        if (percentage < 70 || percentage > 100) continue;
+
+        const highlight = document.createElement("span");
+        highlight.className = "high-ratio";
+        highlight.textContent = match[0];
+        cell.append(value.slice(start, match.index), highlight);
+        start = match.index + match[0].length;
+      }
+      cell.append(value.slice(start));
+    }
+
     async function loadFanpages() {
       const response = await fetch(feed, { cache: "no-store" });
       if (!response.ok) throw new Error("Không tải được Google Sheets");
@@ -165,6 +182,7 @@
       if (headerAt < 3 || rows[headerAt].length !== headings.length) throw new Error("Bảng sai cấu trúc");
       const data = rows.slice(headerAt + 1).filter(row => /^\d+$/.test(row[0]));
       if (!data.length) throw new Error("Google Sheets chưa trả về danh sách");
+      const genderColumn = rows[headerAt].findIndex(heading => heading.trim().toUpperCase() === "TỶ LỆ NAM/NỮ");
       const tableBody = document.createDocumentFragment();
       for (const values of data) {
         const row = document.createElement("tr");
@@ -182,6 +200,8 @@
             link.rel = "noopener noreferrer";
             link.textContent = value;
             cell.append(link);
+          } else if (index === genderColumn) {
+            renderGenderRatio(cell, value);
           } else {
             cell.textContent = value;
           }
@@ -196,7 +216,16 @@
       } else if (contactText) {
         contact.textContent = contactText;
       }
-      document.querySelector(".sheet-banner .headline").textContent = rows[headerAt - 2][0] || "";
+      const headline = document.querySelector(".sheet-banner .headline");
+      const headlineText = rows[headerAt - 2][0] || "";
+      const [before, affiliate, after] = headlineText.split(/(AFFILIATE\s*[-–—]\s*BÁN HÀNG\s*[-–—]\s*XÂY THƯƠNG HIỆU)/iu, 3);
+      headline.textContent = before;
+      if (affiliate) {
+        const highlight = document.createElement("span");
+        highlight.className = "affiliate";
+        highlight.textContent = affiliate;
+        headline.append(highlight, after);
+      }
       document.querySelector(".sheet-banner .benefits").textContent = rows[headerAt - 1][0] || "";
       document.querySelector(".sheet-banner .notice").textContent = rows[headerAt - 3][9] || "";
       headings.forEach((heading, index) => { heading.textContent = rows[headerAt][index]; });
