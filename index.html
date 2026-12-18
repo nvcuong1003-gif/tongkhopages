@@ -49,7 +49,7 @@
       padding-bottom: max(4px, env(safe-area-inset-bottom));
       font-size: 10px;
     }
-    #sync-status { display: block; margin-top: 3px }
+    #sync-status { display: block }
     #mobile-sheet .viewer { overflow: auto; min-width: 0; scrollbar-color: #aebcb2 #f3f6f4 }
     #mobile-sheet .viewer:focus-visible { outline: 2px solid #1d6941; outline-offset: -2px }
     #mobile-sheet .sheet { min-width: 840px }
@@ -120,7 +120,6 @@
     </div>
   </section>
   <footer>
-    <a href="https://docs.google.com/spreadsheets/d/1wRHQgsVLwg3A8NCtQf1QudtR2OGxE6fC/edit?gid=1070253891" target="_blank" rel="noopener">Mở Google Sheet gốc</a>
     <span id="sync-status" role="status">Đang đọc dữ liệu đã công bố từ Google Sheets…</span>
   </footer>
 </main>
@@ -264,11 +263,11 @@
       document.querySelector(".sheet-banner .notice").textContent = rows[headerAt - 3][9] || "";
       headings.forEach((heading, index) => { heading.textContent = rows[headerAt][index]; });
       document.querySelector("tbody").replaceChildren(tableBody);
-      status.hidden = true;
+      status.closest("footer").hidden = true;
     }
 
     loadFanpages().catch(() => {
-      status.textContent = "Chưa tải được danh sách. Bạn có thể mở Google Sheet gốc hoặc tải lại trang.";
+      status.textContent = "Chưa tải được danh sách. Bạn có thể tải lại trang.";
     });
   }
 </script>
