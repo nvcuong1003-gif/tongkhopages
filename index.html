@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Size the page before the native Google Sheets iframe loads on phones.
+    if (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 680) {
+      document.querySelector('meta[name="viewport"]').content = "width=940";
+      document.documentElement.classList.add("phone");
+    }
+  </script>
   <title>[MUA &amp; BÁN PAGE] - CALL/ZALO: 0937.798.123 | TELE: @VCN88</title>
   <meta name="description" content="Giao Dịch An Toàn - Uy Tín">
   <link rel="canonical" href="https://tongkhopage.com/">
@@ -37,6 +44,12 @@
       padding-bottom: max(8px, env(safe-area-inset-bottom));
       border-top: 1px solid #d7e1eb;
       background: #f5f8fb;
+    }
+
+    .phone footer {
+      padding: 14px 24px;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      font-size: 30px;
     }
 
     a { color: #153c5d }
