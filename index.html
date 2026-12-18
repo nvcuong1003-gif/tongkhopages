@@ -52,11 +52,11 @@
     #sync-status { display: block }
     #mobile-sheet .viewer { overflow: auto; min-width: 0; scrollbar-color: #aebcb2 #f3f6f4 }
     #mobile-sheet .viewer:focus-visible { outline: 2px solid #1d6941; outline-offset: -2px }
-    #mobile-sheet .sheet { min-width: 1073px }
+    #mobile-sheet .sheet { min-width: 1047px }
     #mobile-sheet table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font: 8.5px/1.13 Arial, sans-serif }
     #mobile-sheet th, #mobile-sheet td { padding: 1px 3px; border-right: 1px solid #000; border-bottom: 1px solid #000 }
     #mobile-sheet thead { position: sticky; top: 0; z-index: 2; background: #fff }
-    #mobile-sheet thead th { text-align: left; background: #0052cc; color: #fff; box-shadow: 0 1px #000 }
+    #mobile-sheet thead th { text-align: left; white-space: nowrap; background: #0052cc; color: #fff; box-shadow: 0 1px #000 }
     #mobile-sheet .column-letters td { padding: 1px 0; text-align: center; font-size: 8px; color: #3c4b51; background: #edf3f8 }
     #mobile-sheet .sheet-banner td { padding: 0; vertical-align: top; white-space: normal; border-color: #000 }
     #mobile-sheet .sheet-banner h1, #mobile-sheet .sheet-banner p { padding: 3px 5px; margin: 0; text-align: left }
@@ -69,7 +69,9 @@
     #mobile-sheet .sheet-banner .notice { padding: 4px; vertical-align: top; background: #ead1dc; font-size: 8px; line-height: 1.15 }
     #mobile-sheet tbody { background: #fff; color: #000 }
     #mobile-sheet td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-    #mobile-sheet td:nth-child(1), #mobile-sheet td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums }
+    #mobile-sheet :is(.column-headings th, tbody td):nth-child(n+4):nth-child(-n+10) { text-align: center }
+    #mobile-sheet tbody td:nth-child(4) { font-variant-numeric: tabular-nums }
+    #mobile-sheet tbody td:nth-child(3) { white-space: normal; overflow-wrap: anywhere; text-overflow: clip }
     #mobile-sheet td:nth-child(2) { font-weight: 650 }
     #mobile-sheet tbody td { padding-block: .75px; vertical-align: top }
     #mobile-sheet tbody td.page-name,
@@ -107,7 +109,7 @@
   <section class="viewer" tabindex="0" aria-label="Bảng Fanpage, có thể cuộn ngang và dọc">
     <div class="sheet">
       <table aria-label="Danh mục Fanpage">
-        <colgroup><col style="width:32px"><col style="width:136px"><col style="width:150px"><col style="width:54px"><col style="width:102px"><col style="width:82px"><col style="width:69px"><col style="width:62px"><col style="width:77px"><col style="width:61px"><col style="width:248px"></colgroup>
+        <colgroup><col style="width:32px"><col style="width:136px"><col style="width:124px"><col style="width:54px"><col style="width:102px"><col style="width:82px"><col style="width:69px"><col style="width:62px"><col style="width:77px"><col style="width:61px"><col style="width:248px"></colgroup>
         <thead>
           <tr class="column-letters" aria-hidden="true"><td aria-hidden="true">A</td><td aria-hidden="true">B</td><td aria-hidden="true">C</td><td aria-hidden="true">D</td><td aria-hidden="true">E</td><td aria-hidden="true">F</td><td aria-hidden="true">G</td><td aria-hidden="true">H</td><td aria-hidden="true">I</td><td aria-hidden="true">J</td><td aria-hidden="true">K</td></tr>
           <tr class="sheet-banner">
