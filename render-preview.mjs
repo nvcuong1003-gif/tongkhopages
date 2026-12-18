@@ -5,11 +5,73 @@ import { initWasm, Resvg } from "@resvg/resvg-wasm";
 const require = createRequire(import.meta.url);
 const feed = process.env.FANPAGE_FEED_URL || "https://script.google.com/macros/s/AKfycbxXneh0wUXOu-aUpV2tOWdCGJC2roDLXGP0pzxnueZ4XGmKhRW7rxtK-Ug7BkBdomFl/exec";
 if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(feed)) throw new Error("URL Apps Script không hợp lệ.");
-const response = await fetch(feed, { signal: AbortSignal.timeout(20000) });
-if (!response.ok) throw new Error("Apps Script trả HTTP " + response.status);
-const data = await response.json();
-if (!data.ok || !Array.isArray(data.entries)) throw new Error("Danh mục không trả dữ liệu hợp lệ.");
-const pages = data.entries.slice(0, 10);
+const publishedFeed = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTnG1GHsSpbD-0Zl48oUGA8I4UhmEBXzZXRQiSQqvJPPRWgPq3yLOZaxYbu588j_Y837zqc0Ig07TI4/pub?gid=1070253891&single=true&output=csv";
+
+function parseCsv(csv) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let index = 0; index < csv.length; index++) {
+    const char = csv[index];
+    if (char === '"') {
+      if (quoted && csv[index + 1] === '"') {
+        field += '"';
+        index++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (!quoted && (char === "," || char === "\n")) {
+      row.push(field.replace(/\r$/, ""));
+      field = "";
+      if (char === "\n") {
+        rows.push(row);
+        row = [];
+      }
+    } else {
+      field += char;
+    }
+  }
+  if (row.length || field) rows.push([...row, field.replace(/\r$/, "")]);
+  return rows;
+}
+
+
+async function readFeed(url, format) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error("Nguồn dữ liệu trả HTTP " + response.status);
+  return response[format]();
+}
+
+async function loadPages() {
+  try {
+    const data = await readFeed(feed, "json");
+    if (data.ok && Array.isArray(data.entries) && data.entries.length) {
+      return data.entries.slice(0, 10);
+    }
+  } catch (error) {
+    console.warn("Không đọc được Apps Script:", error.message);
+  }
+
+  const rows = parseCsv(await readFeed(publishedFeed, "text"));
+  const headerIndex = rows.findIndex((row) => row[0] === "#" && row.includes("TÊN PAGE") && row.includes("FOLLOW"));
+  if (headerIndex < 0) throw new Error("Thiếu các cột danh mục trong Google Sheet.");
+  const headers = rows[headerIndex];
+  const titleColumn = headers.indexOf("TÊN PAGE");
+  const followersColumn = headers.indexOf("FOLLOW");
+  const pages = rows.slice(headerIndex + 1)
+    .filter((row) => /^\d+$/.test(row[0]) && row[titleColumn]?.trim())
+    .slice(0, 10)
+    .map((row) => {
+      const count = (row[followersColumn] || "").replace(/[.,\s]/g, "");
+      return { title: row[titleColumn].trim(), followers: /^\d+$/.test(count) ? Number(count) : null };
+    });
+  if (!pages.length) throw new Error("Không có dữ liệu Fanpage để tạo ảnh.");
+  console.warn("Dùng dữ liệu Google Sheet công khai để tạo ảnh.");
+  return pages;
+}
+
+const pages = await loadPages();
 for (const page of pages) {
   if (!page || typeof page.title !== "string" || !page.title.trim() ||
       !(page.followers == null || (Number.isSafeInteger(page.followers) && page.followers >= 0))) {
