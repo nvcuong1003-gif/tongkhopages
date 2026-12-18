@@ -52,7 +52,7 @@
     #sync-status { display: block }
     #mobile-sheet .viewer { overflow: auto; min-width: 0; scrollbar-color: #aebcb2 #f3f6f4 }
     #mobile-sheet .viewer:focus-visible { outline: 2px solid #1d6941; outline-offset: -2px }
-    #mobile-sheet .sheet { min-width: 840px }
+    #mobile-sheet .sheet { min-width: 1073px }
     #mobile-sheet table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font: 8.5px/1.13 Arial, sans-serif }
     #mobile-sheet th, #mobile-sheet td { padding: 1px 3px; border-right: 1px solid #000; border-bottom: 1px solid #000 }
     #mobile-sheet thead { position: sticky; top: 0; z-index: 2; background: #fff }
@@ -71,7 +71,15 @@
     #mobile-sheet td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
     #mobile-sheet td:nth-child(1), #mobile-sheet td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums }
     #mobile-sheet td:nth-child(2) { font-weight: 650 }
-    #mobile-sheet tbody td { padding-block: .75px }
+    #mobile-sheet tbody td { padding-block: .75px; vertical-align: top }
+    #mobile-sheet tbody td.page-name,
+    #mobile-sheet tbody td.page-note,
+    #mobile-sheet tbody td.gender-ratio,
+    #mobile-sheet tbody td.insights-cell {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-overflow: clip;
+    }
     #mobile-sheet tbody td:first-child,
     #mobile-sheet .column-headings th:first-child,
     #mobile-sheet .column-letters td:first-child {
@@ -99,7 +107,7 @@
   <section class="viewer" tabindex="0" aria-label="Bảng Fanpage, có thể cuộn ngang và dọc">
     <div class="sheet">
       <table aria-label="Danh mục Fanpage">
-        <colgroup><col style="width:32px"><col style="width:13.5%"><col style="width:18%"><col style="width:6%"><col style="width:8%"><col style="width:7%"><col style="width:6%"><col style="width:5%"><col style="width:8%"><col style="width:6%"><col style="width:19.9%"></colgroup>
+        <colgroup><col style="width:32px"><col style="width:136px"><col style="width:150px"><col style="width:54px"><col style="width:102px"><col style="width:82px"><col style="width:69px"><col style="width:62px"><col style="width:77px"><col style="width:61px"><col style="width:248px"></colgroup>
         <thead>
           <tr class="column-letters" aria-hidden="true"><td aria-hidden="true">A</td><td aria-hidden="true">B</td><td aria-hidden="true">C</td><td aria-hidden="true">D</td><td aria-hidden="true">E</td><td aria-hidden="true">F</td><td aria-hidden="true">G</td><td aria-hidden="true">H</td><td aria-hidden="true">I</td><td aria-hidden="true">J</td><td aria-hidden="true">K</td></tr>
           <tr class="sheet-banner">
@@ -212,6 +220,10 @@
         const insight = pageKey && insightLinks.get(pageKey);
         headings.forEach((_, index) => {
           const cell = row.insertCell();
+          if (index === 1) cell.className = "page-name";
+          if (index === notesColumn) cell.className = "page-note";
+          if (index === genderColumn) cell.className = "gender-ratio";
+          if (index === insightsColumn) cell.className = "insights-cell";
           const value = values[index] || "";
           const target = index === insightsColumn ? insight : index === 1 || index === 2 ? facebookLink : "";
           if (target && value) {
