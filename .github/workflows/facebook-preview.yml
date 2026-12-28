@@ -1,6 +1,8 @@
 name: Cập nhật ảnh Facebook
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "17,47 * * * *"
@@ -40,7 +42,7 @@ jobs:
           url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/preview-images/${image}"
           node prepare-index.mjs "$url"
 
-          if curl -fsSL --retry 2 --max-time 15 "$LIVE_URL" -o previous.html && cmp -s previous.html dist/index.html && [ "$GITHUB_EVENT_NAME" != 'workflow_dispatch' ]; then
+          if [ "$GITHUB_EVENT_NAME" = 'schedule' ] && curl -fsSL --retry 2 --max-time 15 "$LIVE_URL" -o previous.html && cmp -s previous.html dist/index.html; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
