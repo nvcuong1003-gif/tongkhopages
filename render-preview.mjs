@@ -3,9 +3,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
 const require = createRequire(import.meta.url);
-const feed = process.env.FANPAGE_FEED_URL || "https://script.google.com/macros/s/AKfycbxXneh0wUXOu-aUpV2tOWdCGJC2roDLXGP0pzxnueZ4XGmKhRW7rxtK-Ug7BkBdomFl/exec";
-if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(feed)) throw new Error("URL Apps Script không hợp lệ.");
-const publishedFeed = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTnG1GHsSpbD-0Zl48oUGA8I4UhmEBXzZXRQiSQqvJPPRWgPq3yLOZaxYbu588j_Y837zqc0Ig07TI4/pub?gid=1070253891&single=true&output=csv";
+const feed = "https://docs.google.com/spreadsheets/d/1wRHQgsVLwg3A8NCtQf1QudtR2OGxE6fC/export?format=csv&gid=1070253891";
 
 function parseCsv(csv) {
   const rows = [];
@@ -37,38 +35,28 @@ function parseCsv(csv) {
 }
 
 
-async function readFeed(url, format) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error("Nguồn dữ liệu trả HTTP " + response.status);
-  return response[format]();
-}
-
 async function loadPages() {
-  try {
-    const data = await readFeed(feed, "json");
-    if (data.ok && Array.isArray(data.entries) && data.entries.length) {
-      return data.entries.slice(0, 10);
-    }
-  } catch (error) {
-    console.warn("Không đọc được Apps Script:", error.message);
-  }
-
-  const rows = parseCsv(await readFeed(publishedFeed, "text"));
+  const response = await fetch(feed, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error("Google Sheet trả HTTP " + response.status);
+  const csv = (await response.text()).replace(/^\uFEFF/, "");
+  const rows = parseCsv(csv);
   const headerIndex = rows.findIndex((row) => row[0] === "#" && row.includes("TÊN PAGE") && row.includes("FOLLOW"));
   if (headerIndex < 0) throw new Error("Thiếu các cột danh mục trong Google Sheet.");
   const headers = rows[headerIndex];
   const titleColumn = headers.indexOf("TÊN PAGE");
   const followersColumn = headers.indexOf("FOLLOW");
-  const pages = rows.slice(headerIndex + 1)
-    .filter((row) => /^\d+$/.test(row[0]) && row[titleColumn]?.trim())
+  const statusColumn = headers.indexOf("TÌNH TRẠNG");
+  return rows.slice(headerIndex + 1)
+    .filter((row) => /^\d+$/.test(row[0].trim()) && row[titleColumn]?.trim())
     .slice(0, 10)
     .map((row) => {
       const count = (row[followersColumn] || "").replace(/[.,\s]/g, "");
-      return { title: row[titleColumn].trim(), followers: /^\d+$/.test(count) ? Number(count) : null };
+      return {
+        title: row[titleColumn].trim(),
+        followers: /^\d+$/.test(count) ? Number(count) : null,
+        status: row[statusColumn]?.trim() || "—",
+      };
     });
-  if (!pages.length) throw new Error("Không có dữ liệu Fanpage để tạo ảnh.");
-  console.warn("Dùng dữ liệu Google Sheet công khai để tạo ảnh.");
-  return pages;
 }
 
 const pages = await loadPages();
@@ -91,7 +79,7 @@ const rows = pages.map((page, i) => {
   <text x="72" y="${y + 26}" fill="#46617a" font-size="16">${i + 1}</text>
   <text x="132" y="${y + 27}" fill="#163857" font-size="22">${preview}</text>
   <text x="888" y="${y + 27}" text-anchor="end" fill="#a32438" font-size="22">${page.followers == null ? "—" : f.format(page.followers)}</text>
-  <text x="1032" y="${y + 27}" fill="#176e45" font-size="19">Còn</text>`;
+  <text x="1032" y="${y + 27}" fill="#176e45" font-size="19">${esc(page.status)}</text>`;
 }).join("");
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#eaf1f8"/>
